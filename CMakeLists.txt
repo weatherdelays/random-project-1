@@ -9,6 +9,7 @@ add_subdirectory(external/glfw)
 
 add_executable(glp
     src/main.cpp
+    src/input/input.cpp
     external/glad/src/glad.c
 )
 
