@@ -1,9 +1,9 @@
 #include <iostream>
 
-#include "glad/glad.h"
-
+#include "renderer/renderer.hpp"
 #include "input/input.hpp"
 
+renderer r;
 input inpt;
 
 // screen size
@@ -25,23 +25,6 @@ unsigned int indices[] =
     1, 2, 3    // second triangle
 };
 
-// shader code (will be put in their own files eventually)
-const char* vertexShaderCode =
-    "#version 460 core\n"
-    "layout (location = 0) in vec3 aPos;\n"
-    "void main()\n"
-    "{\n"
-    "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
-    "}\0";
-
-const char* fragmentShaderCode =
-    "#version 460 core\n"
-    "out vec4 FragColor;\n"
-    "void main()\n"
-    "{\n"
-    "   FragColor = vec4(1.0f, 0.0f, 1.0f, 1.0f);\n"
-    "}\0";
-
 int main()
 {
     glfwInit();
@@ -49,7 +32,8 @@ int main()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
+    glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
+    
     GLFWwindow* window = glfwCreateWindow(W, H, "Hello, World!", nullptr, nullptr);
     if (window == nullptr) { glfwTerminate(); return -1; }
 
@@ -58,50 +42,13 @@ int main()
     gladLoadGL();
     glViewport(0, 0, W, H);
 
+    shader s("src/shader/default/default.vert", "src/shader/default/default.frag");
 
+    VAO vao;
+    VBO vbo(vertices, sizeof(vertices));
+    EBO ebo(indices, sizeof(indices));
 
-
-
-    // VAO, VBO, and EBO setup (will organize later)
-    unsigned int VAO;
-    glGenVertexArrays(1, &VAO);
-    glBindVertexArray(VAO);
-    
-    unsigned int VBO;
-    glGenBuffers(1, &VBO);
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
-
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-
-    unsigned int EBO;
-    glGenBuffers(1, &EBO);
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
-
-    unsigned int vertexShader = glCreateShader(GL_VERTEX_SHADER);
-    glShaderSource(vertexShader, 1, &vertexShaderCode, nullptr);
-    glCompileShader(vertexShader);
-
-    unsigned int fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(fragmentShader, 1, &fragmentShaderCode, nullptr);
-    glCompileShader(fragmentShader);
-
-    unsigned int shaderProgram = glCreateProgram();
-    glAttachShader(shaderProgram, vertexShader);
-    glAttachShader(shaderProgram, fragmentShader);
-    glLinkProgram(shaderProgram);
-    glUseProgram(shaderProgram);
-
-    glDeleteShader(vertexShader);
-    glDeleteShader(fragmentShader);
-
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-    glEnableVertexAttribArray(0);
-
-
-
-
+    vao.setAttrib(0, 3, 3 * sizeof(float), (void*)0);
 
     while (!glfwWindowShouldClose(window))
     {
@@ -110,16 +57,12 @@ int main()
 
         inpt.process(window);
 
-        glUseProgram(shaderProgram);
-        glBindVertexArray(VAO);
+        s.use();
+        vao.bind();
 
-        // RENDERING START
+        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
-            glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
-
-        // RENDERING STOP
-
-        glBindVertexArray(0);
+        vao.unbind();
 
         glfwSwapBuffers(window);
         glfwPollEvents();
