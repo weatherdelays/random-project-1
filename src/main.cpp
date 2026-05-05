@@ -29,6 +29,7 @@ int main()
 {
     glfwInit();
 
+    // OpenGL / window properites
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
@@ -60,6 +61,14 @@ int main()
         s.use();
         vao.bind();
 
+        // rainbow effect
+        double time  = glfwGetTime();
+        float  red   = sin((float)time)                   * 0.5f + 0.5f;
+        float  green = sin((float)time  + ((2 * PI) / 3)) * 0.5f + 0.5f;
+        float  blue  = sin((float)time  + ((4 * PI) / 3)) * 0.5f + 0.5f;
+
+        glUniform4f(glGetUniformLocation(s.progID, "color"), red, green, blue, 1.0f);
+        glUniform3f(glGetUniformLocation(s.progID, "offset"), inpt.posOffset.x, inpt.posOffset.y, inpt.posOffset.z);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
         vao.unbind();

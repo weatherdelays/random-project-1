@@ -7,6 +7,8 @@
 #include <sstream>
 #include <string>
 
+#define PI 3.14159f
+
 static std::string readFile(std::string &path)
 {
     std::ifstream file(path);

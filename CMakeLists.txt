@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 find_package(OpenGL REQUIRED)
 
 add_subdirectory(external/glfw)
+add_subdirectory(external/glm)
 
 add_executable(glp
     src/main.cpp
@@ -19,4 +20,4 @@ target_include_directories(glp PRIVATE
     external/glad/include
 )
 
-target_link_libraries(glp PRIVATE OpenGL::GL glfw)
+target_link_libraries(glp PRIVATE OpenGL::GL glfw glm::glm)
