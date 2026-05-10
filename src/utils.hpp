@@ -2,12 +2,13 @@
 
 #include "glad/glad.h"
 #include "GLFW/glfw3.h"
+#include "glm/glm.hpp"
 
 #include <fstream>
 #include <sstream>
 #include <string>
 
-#define PI 3.14159f
+inline constexpr float PI = 3.14159f;
 
 static std::string readFile(std::string &path)
 {

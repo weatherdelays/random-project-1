@@ -1,10 +1,17 @@
 #version 460 core
 
 layout (location = 0) in vec3 aPos;
+layout (location = 1) in vec4 aColor;
+layout (location = 2) in vec2 aTexCoords;
 
-uniform vec3 offset;
+out vec4 color;
+out vec2 texCoords;
+
+uniform vec3 posOffset;
 
 void main()
 {
-   gl_Position = vec4(aPos + offset, 1.0);
+   gl_Position = vec4(aPos + posOffset, 1.0);
+   color = aColor;
+   texCoords = aTexCoords;
 }

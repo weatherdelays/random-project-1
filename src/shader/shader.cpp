@@ -37,3 +37,21 @@ void shader::use()
 {
     glUseProgram(progID);
 }
+
+void shader::setInt(const char* uniform, int value)
+{
+    GLuint uni = glGetUniformLocation(progID, uniform);
+    glUniform1i(uni, value);
+}
+
+void shader::setVec3(const char* uniform, glm::vec3 value)
+{
+    GLuint uni = glGetUniformLocation(progID, uniform);
+    glUniform3f(uni, value.x, value.y, value.z);
+}
+
+void shader::setVec4(const char* uniform, glm::vec4 value)
+{
+    GLuint uni = glGetUniformLocation(progID, uniform);
+    glUniform4f(uni, value.x, value.y, value.z, value.w);
+}

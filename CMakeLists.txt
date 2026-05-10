@@ -13,11 +13,13 @@ add_executable(glp
     src/input/input.cpp
     src/renderer/renderer.cpp
     src/shader/shader.cpp
+    src/texture/texture.cpp
     external/glad/src/glad.c
 )
 
 target_include_directories(glp PRIVATE
     external/glad/include
+    external/stb
 )
 
 target_link_libraries(glp PRIVATE OpenGL::GL glfw glm::glm)

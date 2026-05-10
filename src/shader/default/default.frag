@@ -2,9 +2,14 @@
 
 out vec4 FragColor;
 
-uniform vec4 color;
+in vec4 color;
+in vec2 texCoords;
+
+uniform vec4 colorOffset;
+
+uniform sampler2D tex;
 
 void main()
 {
-    FragColor = vec4(color);
+    FragColor = texture(tex, texCoords) * vec4(color + colorOffset);
 }

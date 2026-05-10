@@ -15,6 +15,11 @@ public:
     void link();
     void use();
 
+    // set uniform functions
+    void setInt(const char* uniform, int value);
+    void setVec3(const char* uniform, glm::vec3 value);
+    void setVec4(const char* uniform, glm::vec4 value);
+
 private:
 
 };

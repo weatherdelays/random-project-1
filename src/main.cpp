@@ -1,7 +1,10 @@
-#include <iostream>
+#define STB_IMAGE_IMPLEMENTATION
 
 #include "renderer/renderer.hpp"
 #include "input/input.hpp"
+#include "texture/texture.hpp"
+
+#include <iostream>
 
 renderer r;
 input inpt;
@@ -13,10 +16,11 @@ const int H = 800;
 // square vertices + indices
 float vertices[] =
 {
-     0.5f,  0.5f, 0.0f,  // top right
-     0.5f, -0.5f, 0.0f,  // bottom right
-    -0.5f, -0.5f, 0.0f,  // bottom left
-    -0.5f,  0.5f, 0.0f   // top left
+    // position            // color                    // texture coords
+    0.5f,  0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     1.0f, 1.0f,     // top right
+    0.5f, -0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     1.0f, 0.0f,     // bottom right
+   -0.5f, -0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     0.0f, 0.0f,     // bottom left
+   -0.5f,  0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     0.0f, 1.0f      // top left
 };
 
 unsigned int indices[] =
@@ -45,11 +49,21 @@ int main()
 
     shader s("src/shader/default/default.vert", "src/shader/default/default.frag");
 
+    texture tex("assets/light.jpg", 0);
+    s.setInt("tex", 0); // sets the index for the texture uniform
+
+    glUniform1i(glGetUniformLocation(s.progID, "texture1"), 0);
+
     VAO vao;
     VBO vbo(vertices, sizeof(vertices));
     EBO ebo(indices, sizeof(indices));
 
-    vao.setAttrib(0, 3, 3 * sizeof(float), (void*)0);
+    // position attribute
+    vao.setAttrib(0, 3, 9 * sizeof(float), (void*)0);
+    // color attribute
+    vao.setAttrib(1, 4, 9 * sizeof(float), (void*)(3 * sizeof(float)));
+    // tecture coords attribute
+    vao.setAttrib(2, 2, 9 * sizeof(float), (void*)(7 * sizeof(float)));
 
     while (!glfwWindowShouldClose(window))
     {
@@ -59,6 +73,7 @@ int main()
         inpt.process(window);
 
         s.use();
+        tex.bind();
         vao.bind();
 
         // rainbow effect
@@ -67,10 +82,12 @@ int main()
         float  green = sin((float)time  + ((2 * PI) / 3)) * 0.5f + 0.5f;
         float  blue  = sin((float)time  + ((4 * PI) / 3)) * 0.5f + 0.5f;
 
-        glUniform4f(glGetUniformLocation(s.progID, "color"), red, green, blue, 1.0f);
-        glUniform3f(glGetUniformLocation(s.progID, "offset"), inpt.posOffset.x, inpt.posOffset.y, inpt.posOffset.z);
+        s.setVec3("posOffset",  inpt.posOffset);
+        s.setVec4("colorOffset", glm::vec4(red, green, blue, 1.0f));
+
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
+        tex.unbind();
         vao.unbind();
 
         glfwSwapBuffers(window);
