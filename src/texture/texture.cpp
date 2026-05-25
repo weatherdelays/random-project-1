@@ -1,6 +1,6 @@
 #include "texture.hpp"
 
-texture::texture(std::string path, int index)
+void texture::init(std::string path, int index)
 {
     glGenTextures(1, &ID);
     glActiveTexture(GL_TEXTURE0 + index);

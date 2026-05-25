@@ -1,6 +1,6 @@
 #include "shader.hpp"
 
-shader::shader(std::string vertPath, std::string fragPath)
+void shader::init(std::string vertPath, std::string fragPath)
 {
     progID = glCreateProgram();
 
@@ -54,4 +54,10 @@ void shader::setVec4(const char* uniform, glm::vec4 value)
 {
     GLuint uni = glGetUniformLocation(progID, uniform);
     glUniform4f(uni, value.x, value.y, value.z, value.w);
+}
+
+void shader::setMat4(const char *uniform, glm::mat4 value)
+{
+    GLuint uni = glGetUniformLocation(progID, uniform);
+    glUniformMatrix4fv(uni, 1, GL_FALSE, glm::value_ptr(value));
 }

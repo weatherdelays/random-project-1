@@ -11,7 +11,10 @@ add_subdirectory(external/glm)
 add_executable(glp
     src/main.cpp
     src/input/input.cpp
+    src/model/model.cpp
+    src/objects/objects.cpp
     src/renderer/renderer.cpp
+    src/scene/scene.cpp
     src/shader/shader.cpp
     src/texture/texture.cpp
     external/glad/src/glad.c

@@ -10,7 +10,7 @@ class texture
 {
 public:
 
-    texture(std::string path, int index);
+    void init(std::string path, int index);
 
     unsigned int ID;
 

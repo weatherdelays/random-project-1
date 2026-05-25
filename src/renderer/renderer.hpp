@@ -1,55 +1,19 @@
 #pragma once
 
-#include "../shader/shader.hpp"
+#include "../scene/scene.hpp"
 
 class renderer
 {
 public:
 
+    void init();
+
+    void draw(shader &shader);
+    
+    void addRectangle(glm::vec3 pos, glm::vec3 rot, glm::vec3 scale);
+
 private:
 
-};
+    scene basicScene;
 
-//////////////////////////////////////////
-
-class EBO
-{
-public:
-    
-    EBO(unsigned int indices[], size_t size);
-
-    unsigned int ID;
-
-    void bind();
-    void unbind();
-};
-
-//////////////////////////////////////////
-
-class VAO
-{
-public:
-
-    VAO();
-
-    unsigned int ID;
-
-    void bind();
-    void unbind();
-
-    void setAttrib(int index, int size, GLsizei stride, const void* offset);
-};
-
-//////////////////////////////////////////
-
-class VBO
-{
-public:
-
-    VBO(float vertices[], size_t size);
-
-    unsigned int ID;
-
-    void bind();
-    void unbind();
 };
