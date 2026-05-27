@@ -10,7 +10,8 @@ public:
 
     void draw(shader &shader);
     
-    void addRectangle(glm::vec3 pos, glm::vec3 rot, glm::vec3 scale);
+    void addRectangle(std::string texPath, glm::vec3 pos, glm::vec3 rot, glm::vec3 scale);
+    void addTriangle(std::string texPath, glm::vec3 pos, glm::vec3 rot, glm::vec3 scale);
 
 private:
 

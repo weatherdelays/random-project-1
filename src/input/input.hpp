@@ -11,7 +11,7 @@ public:
     void process(GLFWwindow* window);
 
     // temporary
-    const float speed = 0.0001f;
+    const float speed = 0.001f;
     glm::vec3 posOffset;
 
 private:

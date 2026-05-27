@@ -11,6 +11,8 @@ public:
 
     void draw(shader &shader, VAO &vao);
 
+    int texture;
+
     glm::vec3 position;
     glm::vec3 rotation;
     glm::vec3 scale;

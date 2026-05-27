@@ -2,7 +2,6 @@
 
 #include "renderer/renderer.hpp"
 #include "input/input.hpp"
-#include "texture/texture.hpp"
 
 #include <iostream>
 
@@ -36,14 +35,13 @@ int main()
     shader s;
     s.init("src/shader/default/default.vert", "src/shader/default/default.frag");
 
-    texture tex;
-    tex.init("assets/dog.jpg", 0);
+    // sets the index for the texture uniform
+    // since each object only has one texture, this can stay at index 0 for every object
+    s.setInt("tex", 0);
 
-    s.setInt("tex", 0); // sets the index for the texture uniform
-
-    for (int i = 0; i < 100; i++)
+    for (int i = 0; i < 1000; i++)
     {
-        r.addRectangle(glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(16.0f / (i + 1)));
+        r.addTriangle("assets/dog.jpg", glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, i * 27.5f), glm::vec3(32.0f / (i + 1)));
     }
 
     while (!glfwWindowShouldClose(window))
@@ -54,10 +52,9 @@ int main()
         inpt.process(window);
 
         s.use();
-        tex.bind();
 
         // rainbow effect
-        double speed = 10.0f;
+        double speed = 5.0f;
         double time  = glfwGetTime() * speed;
         float  red   = sin((float)time)                   * 0.5f + 0.5f;
         float  green = sin((float)time  + ((2 * PI) / 3)) * 0.5f + 0.5f;
@@ -68,8 +65,6 @@ int main()
 
         // draw
         r.draw(s);
-
-        tex.unbind();
 
         glfwSwapBuffers(window);
         glfwPollEvents();

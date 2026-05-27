@@ -12,7 +12,12 @@ void renderer::draw(shader &shader)
     basicScene.draw(shader);
 }
 
-void renderer::addRectangle(glm::vec3 pos, glm::vec3 rot, glm::vec3 scale)
+void renderer::addRectangle(std::string texPath, glm::vec3 pos, glm::vec3 rot, glm::vec3 scale)
 {
-    basicScene.addRectangle(pos, rot, scale);
+    basicScene.addRectangle(texPath, pos, rot, scale);
+}
+
+void renderer::addTriangle(std::string texPath, glm::vec3 pos, glm::vec3 rot, glm::vec3 scale)
+{
+    basicScene.addTriangle(texPath, pos, rot, scale);
 }
