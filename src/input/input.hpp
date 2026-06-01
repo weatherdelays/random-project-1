@@ -2,13 +2,13 @@
 
 #include <iostream>
 
-#include "../utils.hpp"
+#include "../interface/interface.hpp"
 
 class input
 {
 public:
 
-    void process(GLFWwindow* window);
+    void process(GLFWwindow* window, renderer &r);
 
     // temporary
     const float speed = 0.001f;
@@ -19,5 +19,10 @@ private:
     GLFWwindow* wndw;
 
     bool isKeyPressed(int key);
+
+    bool mousePressed = false;
+
+    int width, height; // window dimensions
+    double xpos, ypos; // mouse coords
 
 };

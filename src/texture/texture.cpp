@@ -13,7 +13,7 @@ void texture::init(std::string path, int index)
 
     stbi_set_flip_vertically_on_load(true);
 
-    unsigned char* data = stbi_load(("../../" + path).c_str(), &width, &height, &channelCount, 0);
+    unsigned char* data = stbi_load(path.c_str(), &width, &height, &channelCount, 0);
     if (data)
     {
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);

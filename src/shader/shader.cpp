@@ -4,8 +4,8 @@ void shader::init(std::string vertPath, std::string fragPath)
 {
     progID = glCreateProgram();
 
-    std::string vertCode = readFile("../../" + vertPath);
-    std::string fragCode = readFile("../../" + fragPath);
+    std::string vertCode = readFile(vertPath);
+    std::string fragCode = readFile(fragPath);
 
     const char* vertSource = vertCode.c_str();
     const char* fragSource = fragCode.c_str();

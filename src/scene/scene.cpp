@@ -3,11 +3,11 @@
 // rectangle vertices + indices
 float rectVertices[] =
 {
-    // position            // color                    // texture coords
-    0.5f,  0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     1.0f, 1.0f,     // top right
-    0.5f, -0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     1.0f, 0.0f,     // bottom right
-   -0.5f, -0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     0.0f, 0.0f,     // bottom left
-   -0.5f,  0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     0.0f, 1.0f      // top left
+    // position            // texture coords
+    0.5f,  0.5f, 0.0f,     1.0f, 1.0f,     // top right
+    0.5f, -0.5f, 0.0f,     1.0f, 0.0f,     // bottom right
+   -0.5f, -0.5f, 0.0f,     0.0f, 0.0f,     // bottom left
+   -0.5f,  0.5f, 0.0f,     0.0f, 1.0f      // top left
 };
 
 unsigned int rectIndices[] =
@@ -19,13 +19,11 @@ unsigned int rectIndices[] =
 // triangle vertices + indices
 float triVertices[] =
 {
-    // position            // color                    // texture coords
-    0.0f,  0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     0.5f, 1.0f,     // top
-    0.5f, -0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     1.0f, 0.0f,     // bottom right
-   -0.5f, -0.5f, 0.0f,     0.0f, 0.0f, 0.0f, 1.0f,     0.0f, 0.0f,     // bottom left
+    // position            // texture coords
+    0.0f,  0.5f, 0.0f,     0.5f, 1.0f,     // top
+    0.5f, -0.5f, 0.0f,     1.0f, 0.0f,     // bottom right
+   -0.5f, -0.5f, 0.0f,     0.0f, 0.0f,     // bottom left
 };
-
-unsigned int triIndices[] = { 0, 1, 2 };
 
 void scene::init()
 {
@@ -34,42 +32,28 @@ void scene::init()
     rectEBO.init(rectIndices, sizeof(rectIndices));
 
     // rectangle position attribute
-    rectVAO.setAttrib(0, 3, 9 * sizeof(float), (void*)0);
-    // rectangle color attribute
-    rectVAO.setAttrib(1, 4, 9 * sizeof(float), (void*)(3 * sizeof(float)));
-    // rectangle tecture coords attribute
-    rectVAO.setAttrib(2, 2, 9 * sizeof(float), (void*)(7 * sizeof(float)));
+    rectVAO.setAttrib(0, 3, 5 * sizeof(float), (void*)0);
+    // rectangle texture coords attribute
+    rectVAO.setAttrib(1, 2, 5 * sizeof(float), (void*)(3 * sizeof(float)));
 
     triVAO.init();
     triVBO.init(triVertices,  sizeof(triVertices));
-    triEBO.init(triIndices, sizeof(triIndices));
 
-    // rectangle position attribute
-    triVAO.setAttrib(0, 3, 9 * sizeof(float), (void*)0);
-    // rectangle color attribute
-    triVAO.setAttrib(1, 4, 9 * sizeof(float), (void*)(3 * sizeof(float)));
-    // rectangle tecture coords attribute
-    triVAO.setAttrib(2, 2, 9 * sizeof(float), (void*)(7 * sizeof(float)));
+    // triangle position attribute
+    triVAO.setAttrib(0, 3, 5 * sizeof(float), (void*)0);
+    // triangle texture coords attribute
+    triVAO.setAttrib(1, 2, 5 * sizeof(float), (void*)(3 * sizeof(float)));
 }
 
 void scene::draw(shader &shader)
 {
-    for (int i = 0; i < rectangles.size(); i++)
+    for (int i = 0; i < shapes.size(); i++)
     {
-        textures[rectangles[i].texture].bind();
+        textures[shapes[i].texture].bind();
 
-        rectangles[i].draw(shader, rectVAO);
+        shapes[i].draw(shader);
 
-        textures[rectangles[i].texture].unbind();
-    }
-
-    for (int i = 0; i < triangles.size(); i++)
-    {
-        textures[triangles[i].texture].bind();
-
-        triangles[i].draw(shader, triVAO);
-
-        textures[triangles[i].texture].unbind();
+        textures[shapes[i].texture].unbind();
     }
 }
 
@@ -101,15 +85,21 @@ int scene::createTexture(std::string path)
 void scene::addRectangle(std::string texPath, glm::vec3 pos, glm::vec3 rot, glm::vec3 scale)
 {
     model m;
+    m.vao = rectVAO;
+    m.shape = RECTANGLE;
     m.texture = createTexture(texPath);
     m.setTransform(pos, rot, scale);
-    rectangles.push_back(m);
+    
+    shapes.push_back(m);
 }
 
 void scene::addTriangle(std::string texPath, glm::vec3 pos, glm::vec3 rot, glm::vec3 scale)
 {
     model m;
+    m.vao = triVAO;
+    m.shape = TRIANGLE;
     m.texture = createTexture(texPath);
     m.setTransform(pos, rot, scale);
-    triangles.push_back(m);
+
+    shapes.push_back(m);
 }

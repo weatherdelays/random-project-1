@@ -7,7 +7,7 @@ void model::setTransform(glm::vec3 pos, glm::vec3 rot, glm::vec3 scale)
     this->scale = scale;
 }
 
-void model::draw(shader &shader, VAO &vao)
+void model::draw(shader &shader)
 {
     glm::mat4 transform = glm::mat4(1.0f);
     transform = glm::translate(transform, position);
@@ -20,7 +20,14 @@ void model::draw(shader &shader, VAO &vao)
 
     vao.bind();
 
-    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+    if (shape == RECTANGLE)
+    {
+        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+    }
+    else if (shape == TRIANGLE)
+    {
+        glDrawArrays(GL_TRIANGLES, 0, 3);
+    }
 
     vao.unbind();
 }

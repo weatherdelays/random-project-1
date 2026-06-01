@@ -22,10 +22,8 @@ private:
 
     VAO triVAO;
     VBO triVBO;
-    EBO triEBO;
 
-    std::vector<model> rectangles;
-    std::vector<model> triangles;
+    std::vector<model> shapes;
 
     int createTexture(std::string path);
 
